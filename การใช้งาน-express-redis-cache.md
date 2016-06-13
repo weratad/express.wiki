@@ -19,8 +19,7 @@ var redis = require('redis').createClient('6379', '127.1.0.1');
 `app.set('cache', cache);`
 
 ตัวอย่างโค้ดเต็ม
-`
-var compression = require('compression');
+`var compression = require('compression');
 var express = require('express');
 var app = express();
 var path = require('path');
@@ -72,5 +71,4 @@ app.get('/home.html',
 
 app.listen(80, function () {
   console.log('Example app listening on port 80!');
-});
-`
+});`
