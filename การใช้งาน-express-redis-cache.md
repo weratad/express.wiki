@@ -20,23 +20,36 @@ var redis = require('redis').createClient('6379', '127.1.0.1');
 
 ตัวอย่างโค้ดเต็ม
 `var compression = require('compression');
+
 var express = require('express');
+
 var app = express();
+
 var path = require('path');
+
 
 app.set('view engine', 'pug');
 
+
 var redis = require('redis').createClient('6379', '127.1.0.1'),
+
     cache = require('express-redis-cache')({client: redis});
+
 app.set('cache', cache);
+
 
 //app.use(compression());
 
+
  cache.on('message', function(message){
+
         	console.log(message);
+
     	});
 
+
 app.use(express.static('public'));
+
 app.get('/user/:userid',
    function(req, res, next){
         // entry name is `cache.prefix + 'home.' = req.params.page`
