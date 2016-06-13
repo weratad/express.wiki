@@ -105,3 +105,5 @@ app.listen(80, function () {
   console.log('Example app listening on port 80!');
 
 });`
+
+[อ่านเพิ่มเติม](http://www.amauri.eng.br/en/blog/2015/02/caching-your-views-with-redis-using-the-express-framework/)
