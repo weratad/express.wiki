@@ -50,38 +50,58 @@ app.set('cache', cache);
 
 app.use(express.static('public'));
 
+
 app.get('/user/:userid',
+
    function(req, res, next){
+
         // entry name is `cache.prefix + 'home.' = req.params.page`
+
         res.express_redis_cache_name = 'user-' + req.params.userid;
+
         next();
+
    },
+
    cache.route({ expire: 5000  }), // entry name is cache.prefix + 'home'
-   function (req, res)  { 
+
+   function (req, res)  {
+ 
    		res.send('Welcome to my app! 88');
+
    }
+
  );
+
 app.get('/',
+
   cache.route({ expire: 5000  }), // cache will expirate after 5000s
+
   function (req, res)  {
+
   	res.sendFile(path.join(__dirname + '/index.html'));
+
   }
-);
-app.get('/home.html',
-  cache.route({ expire: 5000,type: 'text/plain'  }), // cache will expirate after 5000s
-  function (req, res)  {
-  	res.render('index', { title: 'Hey', message: 'Hello there!'});
-  }
+
 );
 
-/*app.get('/', 
-     cache.route({name : 'index', type: 'text/plain'  }),
-	function(req, res) {
-		console.log('prefix', cache.index);
-    	res.sendFile(path.join(__dirname + '/index.html'));
-});*/
+app.get('/home.html',
+
+  cache.route({ expire: 5000,type: 'text/plain'  }), // cache will expirate after 5000s
+
+  function (req, res)  {
+
+  	res.render('index', { title: 'Hey', message: 'Hello there!'});
+
+  }
+
+);
+
+
 
 
 app.listen(80, function () {
+
   console.log('Example app listening on port 80!');
+
 });`
