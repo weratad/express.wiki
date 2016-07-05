@@ -10,7 +10,7 @@
 เข้าไปที่โพลเดอร์โปรเจค
 พิมคำสั่ง
 `npm install --save babel-register`
-----
+
 
 จากนั้นสร้างไฟล์ index.js  ไส่โค้ด
 `
@@ -21,4 +21,16 @@ require('./server'); // ตัว รัน express server.js
 จากนั้นติดตั้ง es2015
 `npm install babel-preset-es2015 --save`
 
-เสริ็จสิ้น เวลาตั้งรัน ก็ให้ไปเริ่มต้นที่ไฟล์ index.js ทีนี้ไฟล์ server.js ของเราก็สามารถเขียน es2015 ได้แล้ง
+สร้างไฟล์ .babelrc ไส่โค้ด
+`
+{
+  "presets": ["es2015"]
+}
+`
+
+เสริ็จสิ้น เวลาตั้งรัน ก็ให้ไปเริ่มต้นที่ไฟล์ index.js เช่น node index.js แทนการรัน server.js 
+ ทีนี้ไฟล์โปรเจค ของเราก็สามารถเขียน es2015 ได้แล้ว
+
+----
+ตัวอย่างโครงสร้างไฟล์ เมื่อติดตั้งเรียบร้อย
+![test](https://lh3.googleusercontent.com/2Uy0DEfy8JXjT2FWgzzqZO4mUGgLvPImdsJZOo-mj1qsrZDfOXwXZwPXYgVLESTrAc8j-S_ymY-lzFISyY24x2UPJnSbL9G0Nr_3aAv1T_wdVOdExABTiCSBnz0lf9QTOV-NzEkRgGsk6VJcktqrub3rzRP4HQuW3JSRs5WLjc0N27VmF5P4R_3RGTS1pucgyA4V-aI80sxu_cXAirxE3LeOIpsu-Lmp4kpNkM-4Vwy8YCwMcAhyKWHM3kFA5ghoo4nv5JFIVbsY-6CpvpsFOXBO3JwRHHUeD9XiOJ1pLRXzDCm8_XPAnYttSa9nFqXNgnIXoxGY_1GKDkIJlVHmG6U5xb5zhdYRctrZ9KAvUFYPlt8nOj_fZdFWdaq9VaRY71BzzAMhvC9mlrqjGYQe4a12G2wpwgErW4pkYNgu8FgnnMtElCpRIajTixSumY32gAq54UFi0GlNcHFlSLKwloj606BDAdddc93xTGyDvvzlDh7XFdtCGrCBY4NoApLuBVVBsXXWIz2IjapQSc82nLWd_ZNbwu3J3iu-W9jFs4QchRRFXbrk-miIchtj6ZkpeEf1VlhqXYj0LX9cZ0Iju7sKTxyVoAk=w345-h384-no)
